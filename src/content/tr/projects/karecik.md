@@ -39,6 +39,9 @@ okutan kimse beklemek istemez. Bu yüzden hıza ve kesintisiz çalışmaya çok 
   kopyalayabilirsiniz.
 - **Müşterinin gördüğü menü**: İşletmenin kendi adresinde açılıyor, yedek bir adresi de var.
   Müşteriler menüde arama yapabiliyor, dili değiştirebiliyor ve Wi-Fi bilgilerini görebiliyor.
+- **Analitik ve değişiklik geçmişi**: Günlük menü, kategori ve ürün görüntülenmeleri (işletme
+  sahibinin kendi IP’leri hariç tutularak) ve paneldeki her düzenleme için ayrıntılı değişiklik
+  kaydı tutuluyor.
 
 ## Nasıl kurdum?
 
@@ -54,9 +57,4 @@ gerekmiyor.
 | İşletme ayrımı | Alt alan adına göre (wildcard); yedek olarak adres yoluna göre                                |
 | Altyapı        | Cloudflare                                                                                    |
 
-Kodu İngilizce yazdım, uygulamanın kendisi ise Türkçe.
-
-## Lisans
-
-Karecik özgür bir yazılım; GNU Genel Kamu Lisansı v3.0 ile yayımlanıyor.
-[Kaynak kodunu GitHub’da görebilirsiniz](https://github.com/KaanBahaSever/karecik).
+Kodu İngilizce yazdım, uygulamanın kendisi ise Türkçe. Kaynak kodu kapalı.

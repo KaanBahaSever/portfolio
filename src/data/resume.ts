@@ -106,6 +106,32 @@ export function resumeText(value: ResumeText, locale: Locale): string {
 
 export const EXPERIENCE: readonly ExperienceItem[] = [
   {
+    role: { en: 'Independent Software Developer', tr: 'Bağımsız Yazılım Geliştirici' },
+    organization: { en: 'Self-Employed', tr: 'Serbest Çalışma' },
+    location: { en: 'Istanbul, Turkey', tr: 'İstanbul, Türkiye' },
+    start: '2024-03',
+    end: 'present',
+    summary: {
+      en: 'Working independently on systems software, cross-platform desktop applications and multi-tenant web services across C++, Go, Rust and C#, taking products from architecture through packaging and production deployment.',
+      tr: 'C++, Go, Rust ve C# ile sistem yazılımları, çok platformlu masaüstü uygulamaları ve çok kiracılı web servisleri üzerine bağımsız olarak çalışıyorum. Ürünleri mimari tasarımdan paketlemeye ve canlı yayına kadar tek başıma ya da küçük ekiplerle yürütüyorum.',
+    },
+    highlights: {
+      en: [
+        'Architected and built cross-platform systems products including Asion (C++23/Go activity tracker with native OS hooks and mTLS) and Evre (Rust voice, media and screen-sharing platform across desktop and mobile).',
+        'Co-built Novacast (Rust player, Go server, MQTT) for multi-platform digital signage and shipped Karecik, a multi-tenant Go and PostgreSQL QR-menu SaaS in production.',
+        'Published open-source desktop utilities and technical libraries including MathRix (Rust/GPUI), Panda (C#/.NET 10), Poppy (C#/WPF), Pangolin (Go/SQLCipher), Rocket-Up and Rocket-Up-Filters (C++).',
+        'Automated multi-platform cross-compilation, testing, packaging and release pipelines with GitHub Actions, Docker and native installers.',
+      ],
+      tr: [
+        'Asion (yerel OS olay kancaları ve mTLS kullanan C++23/Go etkinlik takip sistemi) ve Evre (masaüstü ve mobilde çalışan Rust tabanlı ses, medya ve ekran paylaşımı platformu) gibi çok platformlu sistem yazılımları geliştirdim.',
+        'Çoklu platform dijital ekran yönetimi için Novacast’i (Rust oynatıcı, Go sunucu, MQTT) birlikte geliştirdim ve canlıda kullanılan çok kiracılı Go/PostgreSQL QR menü platformu Karecik’i yayına aldım.',
+        'MathRix (Rust/GPUI), Panda (C#/.NET 10), Poppy (C#/WPF), Pangolin (Go/SQLCipher), Rocket-Up ve Rocket-Up-Filters (C++) dâhil olmak üzere açık kaynak masaüstü araçları ve kütüphaneler yayımladım.',
+        'GitHub Actions, Docker ve yerel kurulum paketleriyle çok platformlu çapraz derleme, test, paketleme ve dağıtım süreçleri kurdum.',
+      ],
+    },
+    stack: ['C++ (C++23)', 'Go', 'Rust', 'C#', 'PostgreSQL', 'gRPC', 'MQTT'],
+  },
+  {
     // The owner's chosen title, translated like any other: "Software Developer" is a plain
     // description, and Turkish has the established "Yazılım Geliştirici" for it.
     role: { en: 'Software Developer', tr: 'Yazılım Geliştirici' },
@@ -261,7 +287,7 @@ export const FOCUS: Localized<string> = {
 export const SKILLS: readonly SkillGroup[] = [
   {
     label: { en: 'Programming languages', tr: 'Programlama Dilleri' },
-    items: ['C++ (C++23)', 'Go', 'C', 'Python', 'C#', 'TypeScript / JavaScript'],
+    items: ['C++ (C++23)', 'Go', 'Rust', 'C', 'Python', 'C#', 'TypeScript / JavaScript'],
   },
   {
     label: { en: 'Systems & network programming', tr: 'Sistem & Ağ Programlama' },
@@ -269,6 +295,7 @@ export const SKILLS: readonly SkillGroup[] = [
       'gRPC',
       'Protobuf',
       'MQTT',
+      'WebRTC / LiveKit',
       { en: 'OS event hooks', tr: 'OS Event Hooks' },
       { en: 'Linux systems', tr: 'Linux Sistemleri' },
     ],
@@ -279,6 +306,7 @@ export const SKILLS: readonly SkillGroup[] = [
       'Git',
       'GitHub',
       'GitHub Actions',
+      'Docker',
       { en: 'CI/CD pipelines', tr: 'CI/CD Süreçleri' },
       'Cross-compilation',
       'Bash',
@@ -291,7 +319,7 @@ export const SKILLS: readonly SkillGroup[] = [
   },
   {
     label: { en: 'Web technologies', tr: 'Web Teknolojileri' },
-    items: ['React', 'Astro', 'Flask', { en: 'REST APIs', tr: 'REST API' }, 'HTML/CSS'],
+    items: ['React', 'Svelte', 'Astro', 'Flask', { en: 'REST APIs', tr: 'REST API' }, 'HTML/CSS'],
   },
   {
     label: { en: 'Scientific computing', tr: 'Bilimsel Hesaplama' },

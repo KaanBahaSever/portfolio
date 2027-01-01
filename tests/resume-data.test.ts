@@ -44,9 +44,13 @@ test('every translated field has non-empty text in both languages', () => {
   }
 });
 
-test('experience lists only the crowd.inc role, as Software Developer', () => {
-  assert.equal(EXPERIENCE.length, 1);
-  const [job] = EXPERIENCE;
+test('experience lists independent work (2024–present) and crowd.inc (2021–2024), as Software Developer', () => {
+  assert.equal(EXPERIENCE.length, 2);
+  const [independent, job] = EXPERIENCE;
+  assert.equal(resumeText(independent!.role, 'en'), 'Independent Software Developer');
+  assert.equal(resumeText(independent!.role, 'tr'), 'Bağımsız Yazılım Geliştirici');
+  assert.deepEqual([independent!.start, independent!.end], ['2024-03', 'present']);
+
   assert.equal(resumeText(job!.organization, 'en'), 'crowd.inc');
   assert.equal(resumeText(job!.role, 'en'), 'Software Developer');
   assert.equal(resumeText(job!.role, 'tr'), 'Yazılım Geliştirici');
@@ -63,8 +67,9 @@ test('experience lists only the crowd.inc role, as Software Developer', () => {
 test('the crowd.inc entry says what the platform was, in both languages', () => {
   // The owner's words (2026-09-27): a site for sharing ideas and finding help for them, with
   // hundreds of users, many projects, ideas and goals, and a later turn towards private ideas.
-  const [job] = EXPERIENCE;
-  const { en, tr } = job!.summary;
+  const job = EXPERIENCE.find((item) => resumeText(item.organization, 'en') === 'crowd.inc');
+  assert.ok(job);
+  const { en, tr } = job.summary;
   for (const fact of [
     /platform where people shared their ideas and found help for them/,
     /hundreds of users/,
@@ -131,7 +136,7 @@ test('skills are the owner’s list: six groups, tools rather than tasks, no dup
   assert.ok(devops, 'a DevOps & tools group');
   assert.deepEqual(
     devops.items.map((item) => resumeText(item, 'tr')),
-    ['Git', 'GitHub', 'GitHub Actions', 'CI/CD Süreçleri', 'Cross-compilation', 'Bash', 'Batch'],
+    ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'CI/CD Süreçleri', 'Cross-compilation', 'Bash', 'Batch'],
   );
   for (const locale of LOCALES) {
     const items = SKILLS.flatMap((group) => group.items.map((item) => resumeText(item, locale)));
@@ -161,12 +166,13 @@ test('retired roles and technologies do not appear anywhere in the résumé', ()
   }
 });
 
-test('skills lead with C++ and Go', () => {
+test('skills lead with C++, Go and Rust', () => {
   const [first] = SKILLS;
   assert.ok(first);
   const items = first.items.map((item) => resumeText(item, 'en'));
   assert.match(items[0] ?? '', /^C\+\+/);
   assert.equal(items[1], 'Go');
+  assert.equal(items[2], 'Rust');
 });
 
 test('every period is well formed and never ends before it starts', () => {

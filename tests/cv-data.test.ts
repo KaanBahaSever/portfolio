@@ -72,6 +72,14 @@ test('both CVs carry the same facts: projects, links, stacks, years and status',
   const { en, tr } = CV;
   assert.deepEqual(tr.phone, en.phone);
   assert.deepEqual(years(tr.summary), years(en.summary));
+  assert.equal(tr.experience.length, en.experience.length);
+  en.experience.forEach((job, index) => {
+    const other = tr.experience[index]!;
+    assert.equal(other.start, job.start, job.organization);
+    assert.equal(other.end, job.end, job.organization);
+    assert.deepEqual(other.stack, job.stack, job.organization);
+    assert.equal(other.highlights.length, job.highlights.length, job.organization);
+  });
   assert.equal(tr.projects.length, en.projects.length);
   assert.equal(tr.research.length, en.research.length);
 
@@ -90,7 +98,12 @@ test('both CVs carry the same facts: projects, links, stacks, years and status',
     assert.equal(other.url, project.url, label);
     assert.equal(other.linkLabel, project.linkLabel, label);
     assert.deepEqual(other.stack, project.stack, label);
-    assert.deepEqual(years(`${other.period} ${other.text}`), years(`${project.period} ${project.text}`), label);
+    assert.equal(other.highlights.length, project.highlights.length, label);
+    assert.deepEqual(
+      years(`${other.period} ${other.text} ${other.highlights.join(' ')}`),
+      years(`${project.period} ${project.text} ${project.highlights.join(' ')}`),
+      label,
+    );
     for (const [english, turkish] of status) {
       assert.equal(turkish.test(other.period), english.test(project.period), `${label}: ${english}`);
     }
@@ -120,7 +133,7 @@ test('the Turkish CV is written with Turkish typography', () => {
     assert.doesNotMatch(text, /[\p{L}\d]'\p{L}/u, text);
   }
   const joined = turkish.join(' ');
-  for (const word of ['İstanbul Üniversitesi', 'geliştiriyorum', 'Özgeçmiş', 'Eğitim', 'Seçilmiş projeler', 'Yetkinlikler']) {
+  for (const word of ['İstanbul Üniversitesi', 'geliştiren', 'Özgeçmiş', 'Eğitim', 'Seçilmiş projeler', 'Yetkinlikler']) {
     assert.ok(joined.includes(word), `expected "${word}" in the Turkish CV`);
   }
   // The site's Turkish terms: "lineer cebir", never "doğrusal cebir".
@@ -132,22 +145,25 @@ test('the Turkish CV is written with Turkish typography', () => {
 });
 
 test('the CV summaries name crowd.inc and leave what it was to the experience entry below them', () => {
-  // The experience entry (src/data/resume.ts, pinned in resume-data.test.ts) opens with what
-  // crowd.inc was, a few lines below the summary on page 1, so the summary does not say it twice.
-  assert.match(CV.en.summary, /I owned the development lifecycle at crowd\.inc, from database schema to Linux servers/);
-  assert.match(CV.tr.summary, /crowd\.inc’te geliştirme sürecini baştan sona yürüttüm/);
+  // The experience entry below opens with what crowd.inc was, so the summary does not repeat it.
+  assert.match(CV.en.summary, /crowd\.inc \(2021–2024\)/);
+  assert.match(CV.tr.summary, /crowd\.inc’te .*geliştirme sürecini baştan sona yürüt/);
   for (const locale of LOCALES) {
     assert.doesNotMatch(CV[locale].summary, /hundreds|yüzlerce|sharing ideas|idea-sharing|fikir/i, locale);
   }
 });
 
-test('the CVs list only the four selected projects, in the owner’s order', () => {
+test('the CVs list the five selected projects, in the owner’s order', () => {
   for (const locale of LOCALES) {
     assert.deepEqual(
       CV[locale].projects.map((project) => project.name),
-      ['Asion', 'Novacast', 'Karecik', 'Açık Matematik'],
+      ['Asion', 'Novacast', 'Karecik', 'Açık Matematik', 'Evre'],
       locale,
     );
+    // Karecik is closed-source (no GPL-3.0 open-source label on the CV).
+    const karecik = CV[locale].projects.find((project) => project.name === 'Karecik');
+    assert.ok(karecik);
+    assert.doesNotMatch(karecik.period, /GPL-3\.0|open source|açık kaynak/i, locale);
   }
 });
 
@@ -203,21 +219,21 @@ test('the community lines carry the owner’s facts, in both languages', () => {
       [
         /avionics, telemetry, ground-control and flight-simulation software/,
         /three rockets, one low-altitude \(5,000 ft\) and two high-altitude \(10,000 ft\)/,
-        /wrote and tested Kalman filters for the sensor data/,
+        /Kalman filters for sensor data/,
         /PID controllers in vertical-landing experiments/,
       ],
-      [/academic events, such as seminars and logic and mathematics competitions/, /community built around theoretical discussion/],
-      [/technical workshops and live streams on Flask, HTML and Git\/GitHub/, /organised Cyber Security Week/],
+      [/academic events, including seminars and logic and mathematics competitions/, /theoretical discussion/],
+      [/technical workshops and live sessions on Flask, HTML and Git\/GitHub/, /organised Cyber Security Week/],
     ],
     tr: [
       [
         /aviyonik, telemetri, yer kontrol ve uçuş simülasyonu yazılımları/,
         /bir alçak irtifa \(5\.000 ft\) ve iki yüksek irtifa \(10\.000 ft\) roketi/,
-        /Kalman filtreleri yazıp defalarca test ettik/,
+        /Kalman filtreleri/,
         /dikey iniş deneylerinde PID kontrolcüleri/,
       ],
-      [/seminerler, mantık ve matematik yarışmaları gibi akademik etkinlikler/, /Teorik tartışmaların yapıldığı bu toplulukta/],
-      [/Flask, HTML ve Git\/GitHub üzerine teknik atölyeler ve canlı yayınlar/, /Siber Güvenlik Haftası etkinliğini/],
+      [/seminerler, mantık ve matematik yarışmaları gibi akademik etkinlikler/, /Teorik tartışmalar/],
+      [/Flask, HTML ve Git\/GitHub üzerine teknik atölyeler ve canlı oturumlar/, /Siber Güvenlik Haftası etkinliği/],
     ],
   };
   for (const locale of LOCALES) {

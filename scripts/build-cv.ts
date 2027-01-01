@@ -46,7 +46,6 @@ import {
   ACTIVITIES,
   CERTIFICATIONS,
   EDUCATION,
-  EXPERIENCE,
   LANGUAGES,
   SKILLS,
   resumeText,
@@ -178,25 +177,32 @@ function renderHtml(locale: Locale): string {
     return entry({ title, meta: meta || undefined, period: period(item), body: bullets(item.highlights[locale]) });
   };
 
-  // Two fixed lines (reach me / find my work), so a wrap never starts a line with a separator.
+  // Two crisp corporate contact lines (reach me / professional profiles; Medium omitted for executive focus).
+  const corporateSocials = SITE.socials.filter((social) => social.label !== 'Medium');
   const contactLines = [
     [
       escapeHtml(SITE.location[locale]),
       link(cv.phone.href, cv.phone.label),
       link(`mailto:${SITE.email}`, SITE.email),
-      link(SITE.url, withoutScheme(SITE.url)),
     ],
-    SITE.socials.map((social) => link(social.href, withoutScheme(social.href))),
+    [
+      link(SITE.url, withoutScheme(SITE.url)),
+      ...corporateSocials.map((social) => link(social.href, withoutScheme(social.href))),
+    ],
   ];
 
-  const experience = EXPERIENCE.map((job) =>
-    entry({
-      title: escapeHtml(text(job.role)),
-      meta: job.url ? link(job.url, text(job.organization)) : escapeHtml(text(job.organization)),
-      period: period(job),
-      body: `<p>${escapeHtml(job.summary[locale])}</p>${bullets(job.highlights[locale])}<p class="stack">${job.stack.map(escapeHtml).join(' · ')}</p>`,
-    }),
-  ).join('');
+  const experience = cv.experience
+    .map((job) =>
+      entry({
+        title: escapeHtml(job.role),
+        meta: joinMeta(
+          [job.organization, job.location].filter((part): part is string => Boolean(part)).map(escapeHtml),
+        ),
+        period: period(job),
+        body: `<p class="entry-summary">${escapeHtml(job.summary)}</p>${bullets(job.highlights)}<p class="stack">${job.stack.map(escapeHtml).join(' · ')}</p>`,
+      }),
+    )
+    .join('');
 
   const projects = cv.projects
     .map((project) =>
@@ -204,7 +210,7 @@ function renderHtml(locale: Locale): string {
         title: escapeHtml(project.name),
         meta: project.url && project.linkLabel ? link(project.url, project.linkLabel) : undefined,
         period: escapeHtml(project.period),
-        body: `<p>${escapeHtml(project.text)}</p><p class="stack">${project.stack.map(escapeHtml).join(' · ')}</p>`,
+        body: `<p class="entry-summary">${escapeHtml(project.text)}</p>${bullets(project.highlights)}<p class="stack">${project.stack.map(escapeHtml).join(' · ')}</p>`,
       }),
     )
     .join('');
@@ -230,17 +236,21 @@ function renderHtml(locale: Locale): string {
     }),
   ).join('');
 
-  const research = [
-    ...cv.research.map((item) =>
+  const research = cv.research
+    .map((item) =>
       entry({
         title: escapeHtml(item.title),
-        meta: item.url && item.linkLabel ? link(item.url, item.linkLabel) : undefined,
+        meta:
+          item.url && item.linkLabel
+            ? link(item.url, item.linkLabel)
+            : item.organization
+              ? escapeHtml(item.organization)
+              : undefined,
         period: item.period ? escapeHtml(item.period) : undefined,
         body: `<p>${escapeHtml(item.text)}</p>`,
       }),
-    ),
-    ...ACTIVITIES.filter((item) => item.highlights[locale].length > 0).map(activity),
-  ].join('');
+    )
+    .join('');
 
   const other = [...CERTIFICATIONS, ...ACTIVITIES.filter((item) => item.highlights[locale].length === 0)]
     .map(activity)
@@ -265,77 +275,71 @@ function renderHtml(locale: Locale): string {
 ${fontFaces()}
 @page {
   size: A4;
-  margin: 13mm 14mm 14mm 14mm;
+  margin: 11.5mm 13.5mm 12.5mm 13.5mm;
   @bottom-right {
     content: ${cssString(`${SITE.name} · ${m.footer} · `)} counter(page) " / " counter(pages);
-    font-family: "JetBrains Mono", monospace; font-size: 7pt; color: #71717a; vertical-align: top; padding-top: 3mm;
+    font-family: "JetBrains Mono", monospace; font-size: 6.8pt; color: #64748b; vertical-align: top; padding-top: 2.5mm;
   }
 }
 :root {
-  --ink: #18181b; --body: #3f3f46; --muted: #52525b; --faint: #71717a; --rule: #e4e4e7;
-  --accent: #00755d; /* accent-700 = oklch(0.5 0.097 172), as on the site; 5.7:1 on white */
+  --ink: #0f172a; --body: #334155; --muted: #475569; --faint: #64748b; --rule: #cbd5e1;
+  --accent: #1e3a5f; /* Corporate slate navy; 11.4:1 contrast on white, crisp in print and grayscale */
 }
 * { box-sizing: border-box; }
-html { font-family: "Plex Sans", system-ui, sans-serif; font-size: 9pt; line-height: 1.4; color: var(--ink);
+html { font-family: "Plex Sans", system-ui, sans-serif; font-size: 8.6pt; line-height: 1.36; color: var(--ink);
   -webkit-print-color-adjust: exact; print-color-adjust: exact; font-kerning: normal; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
 p, ul, dl, h1, h2, h3 { margin: 0; }
 p, li { text-wrap: pretty; }
 
-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm;
-  padding-bottom: 3.2mm; border-bottom: 0.8pt solid var(--ink); }
-.mark { width: 11mm; height: 11mm; flex: none; }
-h1 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 23pt; line-height: 1.05; letter-spacing: -0.01em; }
+header { padding-bottom: 2.8mm; border-bottom: 1.2pt solid var(--accent); }
+h1 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 21.5pt; line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
 /* Capitals come from CSS, which follows html lang: Turkish "geliştirici" becomes "GELİŞTİRİCİ". */
-.headline { margin-top: 1.4mm; font-family: "JetBrains Mono", monospace; font-size: 7.5pt; letter-spacing: 0.05em;
-  text-transform: uppercase; color: var(--accent); }
-.contact { display: flex; flex-wrap: wrap; column-gap: 3.2mm; row-gap: 0.6mm; color: var(--muted); font-size: 8pt; }
-.headline + .contact { margin-top: 2.4mm; }
-.contact + .contact { margin-top: 0.7mm; }
-.contact > * + *::before { content: "·"; margin-right: 3.2mm; color: var(--faint); }
-.summary { margin-top: 3.4mm; font-size: 9.5pt; line-height: 1.45; color: #27272a; }
+.headline { margin-top: 1.2mm; font-family: "Plex Sans", system-ui, sans-serif; font-size: 8pt; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.contact { display: flex; flex-wrap: wrap; column-gap: 3mm; row-gap: 0.4mm; color: var(--muted); font-size: 7.8pt; }
+.headline + .contact { margin-top: 1.8mm; }
+.contact + .contact { margin-top: 0.4mm; }
+.contact > * + *::before { content: "·"; margin-right: 3mm; color: var(--faint); }
+.summary { margin-top: 2.6mm; font-size: 8.8pt; line-height: 1.4; color: #1e293b; }
 
-/* One column: each heading sits on its own line before its content (clean reading order). */
-section { padding-top: 2.6mm; margin-top: 2.8mm; border-top: 0.5pt solid var(--rule); break-inside: avoid; }
-/* A long section may continue on the next page (entries themselves never split). */
-#projects { break-inside: auto; }
-h2 { font-family: "JetBrains Mono", monospace; font-size: 7.5pt; font-weight: 500; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 1.4mm; break-after: avoid; }
-.section-body > * + * { margin-top: 2.2mm; }
+/* One column: clean corporate section headings with a crisp underline rule. */
+section { margin-top: 2.8mm; break-inside: avoid; }
+/* Longer sections may flow cleanly across the page boundary (entries themselves never split). */
+#experience, #projects { break-inside: auto; }
+h2 { font-family: "Plex Sans", system-ui, sans-serif; font-size: 7.8pt; font-weight: 600; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--accent); padding-bottom: 0.8mm; margin-bottom: 1.6mm;
+  border-bottom: 0.6pt solid var(--rule); break-after: avoid; }
+.section-body > * + * { margin-top: 2mm; }
 
 .entry { break-inside: avoid; }
 .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-h3 { font-size: 9.3pt; font-weight: 600; line-height: 1.3; }
+h3 { font-size: 9pt; font-weight: 600; line-height: 1.28; color: var(--ink); }
 .meta { font-weight: 400; color: var(--muted); }
-.meta::before, .sep { content: "·"; margin: 0 1.6mm; color: var(--faint); }
-.meta a { color: var(--muted); }
-.period { flex: none; font-family: "JetBrains Mono", monospace; font-size: 7.5pt; color: var(--muted);
+.meta::before, .sep { content: "·"; margin: 0 1.5mm; color: var(--faint); }
+.meta a { color: var(--accent); }
+.period { flex: none; font-family: "JetBrains Mono", monospace; font-size: 7.2pt; color: var(--muted);
   font-variant-numeric: tabular-nums; white-space: nowrap; }
-.entry p, .entry ul { margin-top: 0.6mm; color: var(--body); }
-ul { padding-left: 3.4mm; }
-li { margin-top: 0.3mm; }
-li::marker { content: "– "; color: var(--faint); }
+.entry p, .entry ul { margin-top: 0.5mm; color: var(--body); }
+.entry-summary { color: #1e293b !important; }
+ul { padding-left: 3.2mm; }
+li { margin-top: 0.25mm; }
+li::marker { content: "• "; color: var(--accent); font-size: 8pt; }
 .lead { font-weight: 600; color: var(--ink); }
-.stack { font-family: "JetBrains Mono", monospace; font-size: 7.5pt; color: var(--faint) !important; letter-spacing: 0.01em; }
+.stack { margin-top: 0.6mm !important; font-family: "JetBrains Mono", monospace; font-size: 7.1pt; color: var(--faint) !important; letter-spacing: 0.01em; }
 
-.skills { display: grid; grid-template-columns: max-content 1fr; row-gap: 0.8mm; column-gap: 5mm; }
+.skills { display: grid; grid-template-columns: max-content 1fr; row-gap: 0.6mm; column-gap: 5mm; }
 .skills > div { display: contents; }
-dt { font-weight: 600; }
+dt { font-weight: 600; color: var(--ink); }
 dd { margin: 0; color: var(--body); }
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>${escapeHtml(SITE.name)}</h1>
-    <p class="headline">${escapeHtml(cv.headline)}</p>
-    ${contactLines.map((line) => `<p class="contact">${line.map((item) => `<span>${item}</span>`).join('')}</p>`).join('\n    ')}
-  </div>
-  <svg class="mark" viewBox="2 2 28 28" aria-hidden="true">
-    <path d="M8 6H12L24 26H20L16 19.333L12 26H8L14 16Z" fill="#18181b"></path>
-    <circle cx="16" cy="16" r="3" fill="#009375"></circle>
-  </svg>
+  <h1>${escapeHtml(SITE.name)}</h1>
+  <p class="headline">${escapeHtml(cv.headline)}</p>
+  ${contactLines.map((line) => `<p class="contact">${line.map((item) => `<span>${item}</span>`).join('')}</p>`).join('\n  ')}
 </header>
 <p class="summary">${escapeHtml(cv.summary)}</p>
 ${section('experience', m.sections.experience, experience)}

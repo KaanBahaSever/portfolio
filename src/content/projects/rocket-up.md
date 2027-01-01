@@ -31,25 +31,30 @@ physics in its own place, so it can be tested, improved or replaced without touc
 
 ## What is in the repository
 
-The rewrite is at an early stage. The public repository already has:
+Rocket-Up is a reusable **C++17** library with a command-line runner built with CMake:
 
-- **Modular rocket components**: separate classes for the rocket, its engine and recovery
-  hardware such as a parachute.
-- **Engine model**: specific impulse, propellant mass, a configurable thrust curve, throttling
-  and thrust corrected for atmospheric pressure.
-- **Environments and planets**: an Earth model computes temperature and pressure by altitude
-  from the layers of the 1976 US Standard Atmosphere, and the planet classes are built to be
-  extended.
-- **Configurable flight parameters**, plus small vector and matrix math helpers.
-
-It builds with CMake.
+- **Modular component tree**: nose cones, body tubes, transitions, fins, launch lugs, rail
+  buttons, bulkheads, motor mounts, parachutes, streamers and payloads.
+- **Data-driven motors**: parses RASP `.eng`, RockSim `.rse`, ThrustCurve `.csv` and `.rumotor`
+  JSON files, with step, linear, spline, Akima and PCHIP thrust interpolation and ambient
+  pressure correction.
+- **Multi-planet environments**: Earth (1976 US Standard Atmosphere), Mars (NASA Glenn) and the
+  Moon built in, plus custom JSON planets with layered or tabulated atmospheres.
+- **Aerodynamics and dynamics**: Barrowman normal force and centre of pressure, Niskanen-style
+  drag build-up across Mach and angle of attack, 6-DOF rigid-body or 3-DOF point-mass flight,
+  wind models and selectable integrators (Euler, midpoint, Heun, RK4 and adaptive Dormand-Prince
+  RK45).
+- **Multi-body recovery and Monte Carlo**: separated stages and ejected payloads fly as
+  independent bodies; parallel perturbed runs plot landing dispersion ellipses.
+- **Hardware-in-the-loop and exports**: streams simulated barometer, IMU and GPS readings over
+  serial to an external flight computer (such as [Rocket-Up-Filters](/projects/rocket-up-filters/)),
+  and exports CSV, JSON, Google Earth KML, SVG schematics and interactive HTML flight reports.
 
 ## Roadmap
 
-- More rocket components: fins, body tubes and nose cones.
-- Integration with physics libraries for more accurate simulations.
-- Multiple planetary environments.
-- Better performance, including GPU acceleration.
+- Cross-platform graphical interface on top of the C++ core.
+- Additional propulsion and stage models.
+- Optional GPU acceleration for large Monte Carlo batches.
 
 ## Background
 

@@ -16,7 +16,7 @@ const en = {
   /** The running footer before the page counter: "Kaan Baha Sever · CV · 1 / 2". */
   footer: 'CV',
   /** PDF keywords, one comma-separated string. */
-  keywords: 'CV, software developer, C++, Go, mathematics, systems software',
+  keywords: 'CV, software developer, C++, Go, Rust, mathematics, systems software',
   /**
    * In the order the CV prints them. No volunteering section: the student communities are listed
    * under the university in Education.
@@ -49,7 +49,7 @@ export type CvMessages = typeof en;
 const tr: CvMessages = {
   documentTitle: (name) => `${name} — Özgeçmiş`,
   footer: 'Özgeçmiş',
-  keywords: 'özgeçmiş, yazılım geliştirici, C++, Go, matematik, sistem yazılımı',
+  keywords: 'özgeçmiş, yazılım geliştirici, C++, Go, Rust, matematik, sistem yazılımı',
   sections: {
     experience: 'Deneyim',
     education: 'Eğitim',

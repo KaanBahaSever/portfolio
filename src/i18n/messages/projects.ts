@@ -14,7 +14,7 @@ const en = {
   index: {
     title: 'Projects',
     description:
-      'Projects by Kaan Baha Sever: Asion, Novacast, Karecik, Açık Matematik, a high-power rocket simulation and open-source C++ libraries, with notes on how each one is built.',
+      'Projects by Kaan Baha Sever: Asion, Novacast, Karecik, Açık Matematik, Evre, MathRix, desktop utilities, rocket flight software and open-source libraries, with notes on how each one is built.',
     eyebrow: 'Selected work',
     lead: 'Things I build, from native daemons in C++ and Go services to open-source mathematics. Each page explains what a project does and how it is put together.',
     /** Fact line under the lead: "6 projects · 4 open source". */
@@ -67,6 +67,17 @@ const en = {
     'rocket-up': 'A flight profile: powered ascent, apogee, then descent under a parachute.',
     'i18n-cpp':
       'A translation lookup: a key is read from the active language’s .properties file, then a named placeholder is filled in at run time.',
+    evre: 'Per-source voice and music streams relayed through a central server to desktop and mobile clients, with an optional direct peer path.',
+    mathrix: 'An exact symbolic result paired with a rigorous numerical ball interval around the computed point.',
+    panda: 'A track queue passing through a multi-band equaliser directly into a TeamSpeak voice channel.',
+    poppy: 'A radial ring of file tools opening beneath the cursor while a file is dragged.',
+    pangolin: 'Double encryption at rest: an encrypted vault file enclosing individually sealed secret entries.',
+    bleen: 'A full initial snapshot followed by dated incremental ZIP deltas along a restore timeline.',
+    'rocket-up-filters':
+      'Noisy sensor samples smoothed into a Kalman altitude estimate, marking the detected apogee.',
+    'evre-panda':
+      'A self-hosted bot opening an outbound-only connection to stream normalised audio into an Evre voice channel.',
+    cilek: 'A directory tree filtered by a date window to surface recently created or modified files.',
   },
 };
 
@@ -76,7 +87,7 @@ const tr: ProjectsMessages = {
   index: {
     title: 'Projeler',
     description:
-      'Kaan Baha Sever’in projeleri: Asion, Novacast, Karecik, Açık Matematik, yüksek güçlü roketler için bir uçuş simülasyonu ve açık kaynak C++ kütüphaneleri. Her projenin ne işe yaradığı ve nasıl yapıldığı kendi sayfasında anlatılıyor.',
+      'Kaan Baha Sever’in projeleri: Asion, Novacast, Karecik, Açık Matematik, Evre, MathRix, masaüstü araçları, roket uçuş yazılımları ve açık kaynak kütüphaneler. Her projenin ne işe yaradığı ve nasıl yapıldığı kendi sayfasında anlatılıyor.',
     // Same wording as the home page's "Selected work" link and section that lead here.
     eyebrow: 'Seçili işler',
     // Everyday words for the English "native daemons" and "Go services".
@@ -126,6 +137,17 @@ const tr: ProjectsMessages = {
     'rocket-up': 'Bir roket uçuşu: motor çalışırken yükseliş, en yüksek nokta, ardından paraşütle iniş.',
     'i18n-cpp':
       'Bir çeviriyi bulmak: Metin, anahtarıyla seçili dilin .properties dosyasında bulunuyor. Sonra metinde süslü parantezle boş bırakılan yer, program çalışırken dolduruluyor.',
+    evre: 'Konuşma ve müzik akışları kendi ses profilleriyle merkezi sunucudan istemcilere aktarılıyor; istenirse doğrudan bağlantı yolu da açılıyor.',
+    mathrix: 'Kesin sembolik sonuç ile her basamağı aralık aritmetiğiyle doğrulanmış sayısal küre gösterimi bir arada.',
+    panda: 'Sıraya alınan parçalar çok bantlı ekolayzırdan geçip doğrudan TeamSpeak ses kanalına ulaşıyor.',
+    poppy: 'Bir dosya sürüklenirken imlecin hemen altında açılan dairesel dosya araçları halkası.',
+    pangolin: 'Diskte çift şifreleme: tamamı şifreli kasa dosyasının içinde ayrı ayrı mühürlenmiş parola kayıtları.',
+    bleen: 'İlk tam yedeğin ardından tarihli artımlı ZIP parçaları ve tek adımda geri yükleme noktası.',
+    'rocket-up-filters':
+      'Gürültülü sensör okumalarının Kalman filtresiyle düzleştirilmesi ve tepe noktasının (apogee) yakalanması.',
+    'evre-panda':
+      'Gelen port açmadan yalnızca dışa bağlanan müzik botunun ses seviyesi dengelenmiş akışı Evre kanalına iletmesi.',
+    cilek: 'Bir klasör ağacının tarih aralığına göre süzülüp son değiştirilen dosyaların öne çıkarılması.',
   },
 };
 

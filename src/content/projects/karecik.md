@@ -1,8 +1,7 @@
 ---
 title: Karecik
 shortDescription: A QR menu service for local cafés and restaurants. Customers scan a code and the menu opens on their phone; owners keep it up to date from a dashboard. It began with a menu for a friend’s café.
-isOpenSource: true
-repositoryUrl: https://github.com/KaanBahaSever/karecik
+isOpenSource: false
 liveUrl: https://karecik.com
 techStack: [Go, PostgreSQL]
 stage: production
@@ -43,6 +42,8 @@ scans it, so the service is built for zero downtime and low latency.
 - **QR codes**: download as PNG, print, or copy the menu address.
 - **Customer menu**: served on the business's subdomain (with a path-based fallback), with
   search, language switching and Wi-Fi details.
+- **Analytics and audit trail**: per-day menu, category and product views with owner IP
+  exclusion, alongside a full change history for administrative edits.
 
 ## Architecture
 
@@ -57,9 +58,4 @@ subdomain, so a new business needs no new infrastructure.
 | Tenancy        | Wildcard subdomain resolution with a path-based fallback           |
 | Infrastructure | Cloudflare                                                         |
 
-The code is written in English; the product itself ships in Turkish.
-
-## License
-
-Karecik is free software under the GNU General Public License v3.0.
-[View the source on GitHub](https://github.com/KaanBahaSever/karecik).
+The code is written in English; the product itself ships in Turkish. The source code is private.
